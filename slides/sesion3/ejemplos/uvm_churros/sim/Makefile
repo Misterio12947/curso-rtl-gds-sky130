@@ -18,8 +18,9 @@ COV_FLAGS = -cm line+cond+fsm+tgl+branch
 VCS_FLAGS = -full64 -sverilog -debug_access+all -kdb \
             -ntb_opts uvm-1.2 -timescale=1ns/1ps $(COV_FLAGS) \
             $(if $(FSDB),+define+FSDB)
-SIM_FLAGS = +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=$(UVM_VERB) \
+SIM_FLAGS = +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=$(UVM_VERB) +UVM_NO_RELNOTES -no_save \
             +ntb_random_seed=$(SEED) $(COV_FLAGS) -cm_name $(TEST)_$(SEED) -cm_dir $(SIMV).vdb
+LOG       = sim_$(SIMV)_$(TEST)_$(SEED).log
 
 .PHONY: help compile sim regress cov verdi bug clean
 
@@ -30,12 +31,12 @@ compile:
 	vcs $(VCS_FLAGS) -f $(FILELIST) -l compile_$(SIMV).log -o $(SIMV)
 
 sim:
-	./$(SIMV) $(SIM_FLAGS) -l sim_$(TEST)_$(SEED).log
-	@echo "----- resumen: sim_$(TEST)_$(SEED).log -----"
-	@grep -m1 "UVM_ERROR .*\[SCB\]" sim_$(TEST)_$(SEED).log || true
-	@grep -m1 "\[COV\] cobertura" sim_$(TEST)_$(SEED).log || true
-	@grep -m1 "\[SCB\] .*ciclos revisados" sim_$(TEST)_$(SEED).log || true
-	@grep -m1 "\*\*\* TEST " sim_$(TEST)_$(SEED).log || true
+	./$(SIMV) $(SIM_FLAGS) -l $(LOG)
+	@echo "----- resumen: $(LOG) -----"
+	@grep -m1 "UVM_ERROR .*\[SCB\]" $(LOG) || true
+	@grep -m1 "\[COV\] cobertura" $(LOG) || true
+	@grep -m1 "\[SCB\] .*ciclos revisados" $(LOG) || true
+	@grep -m1 "\*\*\* TEST " $(LOG) || true
 
 regress: compile
 	$(MAKE) sim TEST=churros_directed_test SEED=1

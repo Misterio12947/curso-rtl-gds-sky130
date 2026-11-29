@@ -53,15 +53,20 @@ make sim WAVE=wlf && make wave               # onda clásica (o WAVE=qwavedb + m
 | Reporte de cobertura | `urg` | `vcover merge` + `vcover report` |
 | Ondas | FSDB + Verdi | WLF + `vsim -view` o qwave.db + Visualizer |
 
-La misma semilla da números distintos en cada simulador (cada uno tiene su generador), pero el
-veredicto es el mismo.
-
 Esperado: con el RTL bueno, los 4 tests dicen `*** TEST PASSED ***`. Con `make bug`, el dirigido
 pasa (nunca pide y avisa "listo" en el mismo ciclo) y el aleatorio da `UVM_ERROR ... [SCB]`.
 
-Estado: **validado en Questa 2025.3** (regress: 4 TEST PASSED, cobertura funcional 87.5 % en el dirigido
-y 100 % en los aleatorios; bug: el dirigido pasa y el aleatorio da 44 `UVM_ERROR [SCB]`, el primero a
-los 330 ns). La corrida con VCS está **POR VALIDAR**.
+Estado: **validado en los dos simuladores** (2026-11-28):
+
+| | VCS V-2023.12-SP2-8 | Questa 2025.3 |
+| --- | --- | --- |
+| `make regress` | 4 × TEST PASSED, cobertura funcional 87.5 % (dirigido) y 100 % (aleatorios) | igual |
+| Ciclos revisados (aleatorio, semillas 1-3) | 284 · 289 · 284 | 279 · 288 · 285 |
+| `make bug`, dirigido | TEST PASSED | TEST PASSED |
+| `make bug`, aleatorio semilla 1 | 32 `UVM_ERROR [SCB]`, el primero a los 390 ns | 44 `UVM_ERROR [SCB]`, el primero a los 330 ns |
+
+La misma semilla da otra secuencia en cada simulador (cada uno tiene su generador), pero el veredicto
+es idéntico: eso es lo que hace portable a un ambiente UVM.
 
 Al leer un FAIL, empieza por el **primer** `UVM_ERROR`: después de la primera diferencia el modelo y el
 DUT ya van desfasados y los errores siguientes son consecuencia (el resumen de `make sim` muestra solo

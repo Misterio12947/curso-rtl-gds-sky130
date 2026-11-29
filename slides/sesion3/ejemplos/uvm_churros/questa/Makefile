@@ -50,7 +50,7 @@ UCDB       = $(LIB)_$(TEST)_$(SEED)
 VLOG_FLAGS = -sv -timescale "1ns/1ps" -work $(LIB) $(UVM_LIB)
 VOPT_FLAGS = -work $(LIB) $(UVM_LIB) $(COVER_INSTR) $(VOPT_DBG) -o $(OPT)
 VSIM_FLAGS = -c -coverage -lib $(LIB) $(UVM_LIB) $(VSIM_WAVE) \
-             +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=$(UVM_VERB) -sv_seed $(SEED)
+             +UVM_TESTNAME=$(TEST) +UVM_VERBOSITY=$(UVM_VERB) +UVM_NO_RELNOTES -sv_seed $(SEED)
 
 .PHONY: help comp opt sim regress cov bug visualizer wave clean
 
