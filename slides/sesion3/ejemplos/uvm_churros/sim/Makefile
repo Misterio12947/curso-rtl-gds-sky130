@@ -31,7 +31,11 @@ compile:
 
 sim:
 	./$(SIMV) $(SIM_FLAGS) -l sim_$(TEST)_$(SEED).log
-	@grep -E "SCB|COV|TEST \*\*\*|UVM_ERROR :|UVM_FATAL :" sim_$(TEST)_$(SEED).log | grep -v "^UVM_INFO @ 0" || true
+	@echo "----- resumen: sim_$(TEST)_$(SEED).log -----"
+	@grep -m1 "UVM_ERROR .*\[SCB\]" sim_$(TEST)_$(SEED).log || true
+	@grep -m1 "\[COV\] cobertura" sim_$(TEST)_$(SEED).log || true
+	@grep -m1 "\[SCB\] .*ciclos revisados" sim_$(TEST)_$(SEED).log || true
+	@grep -m1 "\*\*\* TEST " sim_$(TEST)_$(SEED).log || true
 
 regress: compile
 	$(MAKE) sim TEST=churros_directed_test SEED=1

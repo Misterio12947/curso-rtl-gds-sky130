@@ -20,10 +20,14 @@ TOP       = top
 OPT       = $(TOP)_opt
 
 # UVM 1.2 precompilada de Questa (paridad con -ntb_opts uvm-1.2 de VCS).
-# QUESTA_ROOT se deduce de dónde está vsim; si no, pásalo: make ... QUESTA_ROOT=/opt/...
-VSIM_BIN    := $(shell which vsim 2>/dev/null)
-QUESTA_ROOT ?= $(if $(VSIM_BIN),$(abspath $(dir $(realpath $(VSIM_BIN)))/..),/opt/siemens/questasim-2025.3/questasim)
+# QUESTA_ROOT = la primera de estas carpetas que tenga uvm-1.2 adentro:
+#   $QUESTA_HOME, $MTI_HOME, junto a vsim (si vsim no es un wrapper), /opt/siemens/questasim*/questasim
+# Si ninguna sirve, pásalo:  make ... QUESTA_ROOT=/opt/siemens/questasim-2025.3/questasim
 UVM_VER     ?= uvm-1.2
+VSIM_BIN    := $(realpath $(shell which vsim 2>/dev/null))
+QUESTA_CAND := $(QUESTA_HOME) $(MTI_HOME) $(if $(VSIM_BIN),$(abspath $(dir $(VSIM_BIN))/..)) \
+               $(sort $(wildcard /opt/siemens/questasim*/questasim))
+QUESTA_ROOT ?= $(patsubst %/$(UVM_VER),%,$(firstword $(foreach d,$(QUESTA_CAND),$(wildcard $(d)/$(UVM_VER)))))
 UVM_LIB      = -L $(QUESTA_ROOT)/$(UVM_VER)
 
 # Cobertura de código (s b c f t = line branch cond fsm toggle; = VCS -cm ...),
@@ -55,7 +59,7 @@ help:
 	@echo "  QUESTA_ROOT = $(QUESTA_ROOT)"
 
 comp:
-	@test -d $(QUESTA_ROOT)/$(UVM_VER) || { echo "No encuentro $(QUESTA_ROOT)/$(UVM_VER): pasa QUESTA_ROOT=<raiz de questasim>"; exit 1; }
+	@test -n "$(QUESTA_ROOT)" -a -d "$(QUESTA_ROOT)/$(UVM_VER)" || { echo "No encuentro la UVM de Questa: pasa QUESTA_ROOT=<raiz de questasim> (la carpeta que tiene $(UVM_VER) adentro)"; exit 1; }
 	@test -d $(LIB) || vlib $(LIB)
 	vlog $(VLOG_FLAGS) -f $(FILELIST) -l comp_$(LIB).log
 
@@ -66,7 +70,11 @@ sim:
 	vsim $(VSIM_FLAGS) $(OPT) \
 	     -do "set wave_mode $(WAVE); set ucdb_name $(UCDB); do run.do" \
 	     -l sim_$(UCDB).log
-	@grep -E "\[SCB\]|\[COV\]|TEST \*\*\*|UVM_ERROR :|UVM_FATAL :" sim_$(UCDB).log | grep -v "@ 0:" || true
+	@echo "----- resumen: sim_$(UCDB).log -----"
+	@grep -m1 "UVM_ERROR .*\[SCB\]" sim_$(UCDB).log || true
+	@grep -m1 "\[COV\] cobertura" sim_$(UCDB).log || true
+	@grep -m1 "\[SCB\] .*ciclos revisados" sim_$(UCDB).log || true
+	@grep -m1 "\*\*\* TEST " sim_$(UCDB).log || true
 
 regress: comp opt
 	$(MAKE) sim TEST=churros_directed_test SEED=1
@@ -77,7 +85,7 @@ regress: comp opt
 
 # Equivale a urg de VCS: junta los UCDB de la regresión y saca HTML + texto.
 cov:
-	vcover merge -64 merged.ucdb work_*.ucdb
+	vcover merge -64 merged.ucdb work_churros_*.ucdb
 	vcover report -html -output covhtml -details merged.ucdb
 	vcover report -cvg -details merged.ucdb > cov_cvg.txt
 	@echo "=== HTML: covhtml/index.html · funcional: cov_cvg.txt ==="
