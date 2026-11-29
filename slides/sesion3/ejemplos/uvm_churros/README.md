@@ -59,5 +59,10 @@ veredicto es el mismo.
 Esperado: con el RTL bueno, los 4 tests dicen `*** TEST PASSED ***`. Con `make bug`, el dirigido
 pasa (nunca pide y avisa "listo" en el mismo ciclo) y el aleatorio da `UVM_ERROR ... [SCB]`.
 
-Estado: el código elabora sin errores con slang contra UVM (accellera uvm-core); las corridas con VCS
-y con Questa están **POR VALIDAR**.
+Estado: **validado en Questa 2025.3** (regress: 4 TEST PASSED, cobertura funcional 87.5 % en el dirigido
+y 100 % en los aleatorios; bug: el dirigido pasa y el aleatorio da 44 `UVM_ERROR [SCB]`, el primero a
+los 330 ns). La corrida con VCS está **POR VALIDAR**.
+
+Al leer un FAIL, empieza por el **primer** `UVM_ERROR`: después de la primera diferencia el modelo y el
+DUT ya van desfasados y los errores siguientes son consecuencia (el resumen de `make sim` muestra solo
+el primero).
