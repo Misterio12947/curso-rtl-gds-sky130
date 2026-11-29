@@ -522,7 +522,7 @@ Rol: DV Engineer. Es la puerta de entrada más común a la industria de semicond
 
 <!-- layout: codigo -->
 <!-- color: negro -->
-# Demo: UVM con VCS
+# Demo: UVM
 
 ```bash Synopsys — VCS + UVM 1.2
 cd slides/sesion3/ejemplos/uvm_churros/sim
@@ -530,6 +530,14 @@ make regress                  # dirigido + 3 aleatorios + URG
 make sim TEST=churros_random_test SEED=7
 make bug                      # mismos tests, RTL con bug
 make verdi                    # cobertura en Verdi
+```
+
+```bash Siemens — Questa + UVM 1.2
+cd slides/sesion3/ejemplos/uvm_churros/questa
+make regress                  # dirigido + 3 aleatorios + vcover
+make sim TEST=churros_random_test SEED=7
+make bug                      # mismos tests, RTL con bug
+make sim WAVE=wlf && make wave    # onda en Questa
 ```
 
 - `make regress`: los 4 tests con **TEST PASSED** y el % de cobertura
@@ -543,6 +551,11 @@ pasa al azúcar. El test dirigido nunca pide y avisa "listo" en el mismo ciclo, 
 lo encuentra en pocos ciclos. Es la lección de dirigida contra aleatoria, con herramientas de la industria.
 Después de make bug: abrir el log, buscar el primer UVM_ERROR, leer el tiempo y repetir con la misma semilla.
 Para la onda: make compile FSDB=1 y make sim, luego verdi -ssf churros.fsdb.
+Questa: el ambiente de tb/ es idéntico; solo cambia la carpeta de simulación. Equivalencias:
+-ntb_opts uvm-1.2 ↔ -L $QUESTA_ROOT/uvm-1.2 · vcs ↔ vlib + vlog + vopt · ./simv ↔ vsim -c top_opt ·
++ntb_random_seed ↔ -sv_seed · -cm ↔ +cover (vopt) y -coverage (vsim) · urg ↔ vcover · Verdi ↔ Visualizer.
+La misma semilla da números distintos en cada simulador, pero el veredicto es el mismo: eso es lo que
+vuelve portable a UVM.
 -->
 
 ---

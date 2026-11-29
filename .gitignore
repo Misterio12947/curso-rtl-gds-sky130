@@ -54,6 +54,15 @@ slides/*/ejemplos/uvm_*/sim/*.vdb/
 slides/*/ejemplos/uvm_*/sim/cov_report/
 slides/*/ejemplos/uvm_*/sim/verdiLog/
 slides/*/ejemplos/uvm_*/sim/AN.DB/
+slides/*/ejemplos/uvm_*/questa/work/
+slides/*/ejemplos/uvm_*/questa/work_bug/
+slides/*/ejemplos/uvm_*/questa/transcript
+slides/*/ejemplos/uvm_*/questa/*.wlf
+slides/*/ejemplos/uvm_*/questa/*.ucdb
+slides/*/ejemplos/uvm_*/questa/covhtml/
+slides/*/ejemplos/uvm_*/questa/cov_cvg.txt
+slides/*/ejemplos/uvm_*/questa/design.bin
+slides/*/ejemplos/uvm_*/questa/qwave.db*
 ucli.key
 vc_hdrs.h
 novas*

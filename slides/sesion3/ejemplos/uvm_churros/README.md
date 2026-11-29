@@ -28,8 +28,36 @@ make verdi                                   # cobertura en Verdi
 make compile FSDB=1 && make sim              # con onda: verdi -ssf churros.fsdb
 ```
 
+## Lo mismo con Questa (Siemens)
+
+El ambiente de `tb/` es el mismo; solo cambia la carpeta de simulación (`questa/`, flujo
+vlib → vlog → vopt → vsim con UVM 1.2 precompilada de Questa):
+
+```bash
+cd slides/sesion3/ejemplos/uvm_churros/questa
+make regress                                 # dirigido + 3 aleatorios + vcover
+make sim TEST=churros_random_test SEED=7     # una corrida
+make bug                                     # los mismos tests con el RTL con bug
+make sim WAVE=wlf && make wave               # onda clásica (o WAVE=qwavedb + make visualizer)
+```
+
+`QUESTA_ROOT` se deduce de dónde está `vsim`; si falla: `make regress QUESTA_ROOT=/opt/siemens/questasim-2025.3/questasim`.
+
+| Paso | VCS (`sim/`) | Questa (`questa/`) |
+| --- | --- | --- |
+| UVM 1.2 | `-ntb_opts uvm-1.2` | `-L $QUESTA_ROOT/uvm-1.2` |
+| Compilar | `vcs ... -o simv` (un paso) | `vlib` + `vlog` + `vopt` |
+| Correr | `./simv +UVM_TESTNAME=...` | `vsim -c top_opt +UVM_TESTNAME=...` |
+| Semilla | `+ntb_random_seed=7` | `-sv_seed 7` |
+| Cobertura de código | `-cm line+cond+fsm+tgl+branch` | `+cover=sbcft` (vopt) + `-coverage` (vsim) |
+| Reporte de cobertura | `urg` | `vcover merge` + `vcover report` |
+| Ondas | FSDB + Verdi | WLF + `vsim -view` o qwave.db + Visualizer |
+
+La misma semilla da números distintos en cada simulador (cada uno tiene su generador), pero el
+veredicto es el mismo.
+
 Esperado: con el RTL bueno, los 4 tests dicen `*** TEST PASSED ***`. Con `make bug`, el dirigido
 pasa (nunca pide y avisa "listo" en el mismo ciclo) y el aleatorio da `UVM_ERROR ... [SCB]`.
 
-Estado: el código elabora sin errores con slang contra UVM (accellera uvm-core); la corrida con VCS
-está **POR VALIDAR**.
+Estado: el código elabora sin errores con slang contra UVM (accellera uvm-core); las corridas con VCS
+y con Questa están **POR VALIDAR**.
