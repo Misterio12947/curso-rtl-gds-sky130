@@ -389,7 +389,8 @@ def gls_una(nombre, tb, top, mostrar=True):
     rel = d.relative_to(LAB)
     tb_txt = (LAB / tb).read_text(encoding="utf-8")
     params = tb_parametros(tb_txt)
-    r = {"nombre": nombre, "params": params}
+    r = {"nombre": nombre, "params": params,
+         "sin_ped_req": not re.search(r"\.ped_req\s*\(", tb_sin_parametros(tb_txt))}
     print(f"-- {nombre}: el TB instancia semaforo con {params or 'los valores por omisión'}")
 
     # 1) el TB con tu RTL (como en el lab02/lab03), dejando la bitácora rtl.txt
@@ -463,8 +464,9 @@ def cmd_gls():
         print(f"{V}== GLS: PASS · el netlist simula igual que tu RTL =={N}")
     else:
         print(f"{R}== GLS: hay diferencias (detalle arriba) =={N}")
-        if any("ped_req" in l and ("port" in l.lower() or "puerto" in l.lower()) for r in res for l in r["gls_sal"]):
-            print("   ¿Conectaste .ped_req(1'b0) en tb_semaphore.v (lab02)?")
+        if any(r["sin_ped_req"] for r in res):
+            print("   En tu TB base ped_req quedó SIN conectar: en el RTL pasó de suerte, pero en el netlist")
+            print("   la entrada flota (z) y las celdas propagan x. Conecta .ped_req(1'b0) en tb_semaphore.v (lab02).")
     return 0
 
 
@@ -648,7 +650,8 @@ def cmd_entrega():
         res = gls_todo(mostrar=False)
     for r in res:
         rep(r["rtl"] == "PASS", f"{r['nombre']} con tu RTL: {r['rtl']}", "make gls y lee el error")
-        rep(r["gls"] == "PASS", f"{r['nombre']} con el netlist: {r['gls']}", "make gls y lee el error")
+        rep(r["gls"] == "PASS", f"{r['nombre']} con el netlist: {r['gls']}",
+            "conecta .ped_req(1'b0) en tb_semaphore.v (lab02)" if r["sin_ped_req"] else "make gls y lee el error")
         rep(bool(r.get("iguales")), f"{r['nombre']}: luces iguales RTL vs netlist",
             "make gls muestra la primera diferencia")
 
