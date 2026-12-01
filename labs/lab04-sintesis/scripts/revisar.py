@@ -48,7 +48,7 @@ TOL_AREA = 0.01                                   # µm²
 
 # Huellas de los archivos del curso que no se tocan (make entrega las compara).
 HUELLAS = {
-    "syn/sintesis.ys": "46256eaeba1a793ec6360496ff32903b8c08a9c2ad6589f691e0e6f88b6339ce",
+    "syn/sintesis.ys": "3b9a912663e02b6df070a35bd56033347bee1845562e2e4d7b9cc0988211b13f",
     "gls/traza.v": "c930b085aa0007882e7b37d121e01d9e6b10d98e19f48dd2fe070bc7f533c705",
     "gls/run_gls.py": "0dd9b61a5d21766333e6adc6a145652c7500666d9acb582bba72af1d6429fbb1",
     "equiv/eq_top.v": "947ace02dc3bca9d7aa4ead79718504a7754e0b2dd71f15e5c82b65ee355f262",
@@ -161,8 +161,15 @@ def cw_arg(v):
     return cw
 
 
+def aviso_ped_req():
+    if not re.search(r"input\s+(wire\s+)?ped_req", (LAB / RTL).read_text(encoding="utf-8")):
+        print(f"{A}   Ojo: tu RTL NO tiene ped_req (lab02). Sintetizo lo que hay, pero tus números no van a")
+        print(f"   cuadrar con los del grupo y make entrega no pasa: termina el lab02 en tu rama.{N}")
+
+
 def cmd_synth(cw="8", corner="tt"):
     cw = cw_arg(cw)
+    aviso_ped_req()
     print(f"== Síntesis de tu RTL · CW={cw} · corner {corner} ==")
     print(f"   liberty: {lib(corner)}")
     ok, stat, _, log = sintetiza(f"synth_{corner}_cw{cw}", {"CW": cw}, corner)
@@ -180,6 +187,7 @@ def cmd_synth(cw="8", corner="tt"):
 
 def cmd_netlist():
     print("== Netlist para place & route (parámetros por omisión del RTL, CW=8, tt) ==")
+    aviso_ped_req()
     ok, stat, nl, log = sintetiza("netlist", {"CW": 8}, "tt")
     if not ok:
         print(stat)

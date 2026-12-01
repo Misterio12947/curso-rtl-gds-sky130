@@ -20,8 +20,12 @@ flatten
 synth -top semaforo -run coarse:
 
 # ---- Fase 3 · Mapeo tecnológico: compuertas genéricas -> celdas SKY130 -
-dfflibmap -liberty @LIB@
-abc -liberty @LIB@
+#  -dont_use: celdas que están en el .lib pero NO se usan para lógica normal
+#    *lpflow*  aislamiento y power gating (llevan pines de alimentación extra)
+#    *probe*   puntas de prueba
+#  (LibreLane y los flujos comerciales también traen su lista de dont_use)
+dfflibmap -liberty @LIB@ -dont_use *lpflow* -dont_use *probe*
+abc -liberty @LIB@ -dont_use *lpflow* -dont_use *probe*
 
 # ---- Limpieza para place & route (sesión 5) --------------------------
 #  constantes 0/1 -> celda conb_1 (tie), buses de puertos en bits sueltos
