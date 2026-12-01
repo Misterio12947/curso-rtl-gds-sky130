@@ -562,7 +562,7 @@ def cmd_equiv(bug=False, modo="prove"):
     return 0
 
 
-EQY = """# semaforo.eqy · generado por make eqy (POR VALIDAR en la imagen)
+EQY = """# semaforo.eqy · generado por make eqy (en iic-osic-tools 2026.09 eqy no corre: le falta eqy_combine.so)
 [gold]
 read_verilog {rtl}
 prep -top semaforo
@@ -591,8 +591,15 @@ def cmd_eqy():
                                                netlist=(LAB / NETLIST).resolve()), encoding="utf-8")
     rc, out, err = correr(["eqy", "-f", "semaforo.eqy"], cwd=d, mostrar=False, timeout=1800)
     print("$ cd build/eqy && eqy -f semaforo.eqy")
-    for l in (out + err).splitlines()[-10:]:
+    lineas = (out + err).splitlines()
+    for l in lineas[-10:]:
         print("  " + l)
+    print()
+    if any("eqy_combine.so" in l for l in lineas):
+        print(f"{A}== la eqy de tu imagen viene incompleta (le falta su plugin eqy_combine.so) ==")
+        print(f"   make equiv hace el mismo chequeo armado a mano con sby: úsalo.{N}")
+    elif rc == 0:
+        print(f"{V}== eqy: EQUIVALENTES =={N}")
     return 0
 
 

@@ -233,12 +233,19 @@ contra **tu** netlist.
 make equiv-bug
 ```
 
-Debe decir **DIFERENTES** y dejar un contraejemplo. Ábrelo con el comando que imprime y busca el
-ciclo en que el solver aprieta `ped_req`.
+Debe decir **DIFERENTES** y dejar un contraejemplo. Ábrelo:
+
+```bash
+gtkwave build/equiv/equiv_bug_prove/engine_0/trace.vcd &
+```
+
+En la onda, `rtl` es el mutante y `net` es tu netlist: busca el ciclo en que `ped_req` vale 1 en
+verde. Tu netlist pasa a amarillo (`y_net`) y el mutante se queda en verde (`g_rtl`).
 
 > Si `make equiv` dice que tu imagen no trae `yosys-abc`, usa `make equiv MODO=bmc`: revisa
-> 40 ciclos desde el reset (acotado, no es demostración completa). Si tu imagen trae `eqy`, la
-> herramienta de equivalencia de YosysHQ, `make eqy` hace el mismo chequeo con ella.
+> 40 ciclos desde el reset (acotado, no es demostración completa). La herramienta de YosysHQ
+> para esto es `eqy`; en la imagen del curso viene incompleta, por eso armamos el chequeo con
+> sby (es lo que eqy hace por dentro). `make eqy` la intenta y te dice si sirve.
 
 En la industria esto lo hacen Formality (Synopsys) o Conformal (Cadence) después de cada síntesis.
 

@@ -24,7 +24,7 @@ help:
 	@echo "           make gls-cocotb        (opcional) tus tests de cocotb del lab03 sobre el netlist"
 	@echo "  Parte 5  make equiv             (opcional) ¿RTL == netlist? con SymbiYosys (MODO=bmc si falla)"
 	@echo "           make equiv-bug         (opcional) un mutante del lab03 contra tu netlist"
-	@echo "           make eqy               (opcional) lo mismo con eqy, si tu imagen lo trae"
+	@echo "           make eqy               (opcional) lo mismo con eqy (en la imagen 2026.09 no corre)"
 	@echo "  Final    make entrega           ¿está lista tu entrega?"
 	@echo "           make check             herramientas, PDK y rama"
 	@echo "           make clean             borra build/"
