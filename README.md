@@ -48,7 +48,7 @@ Alternativa en la web: en tu fork, estando en tu rama, botón **Sync fork** → 
 | 1 | [`labs/lab01-linux-pdk`](labs/lab01-linux-pdk) | PDKs y Linux para VLSI | Linux, rutas relativas, git, PDK con `ciel` | Rama propia + `notas_pdk.md` |
 | 2 | [`labs/lab02-rtl`](labs/lab02-rtl) | RTL sintetizable y FSM | Lint y botón peatonal `ped_req` | Semáforo con lint limpio |
 | 3 | [`labs/lab03-verif`](labs/lab03-verif) | Verificación funcional | TB autocomprobante + cocotb + 10 min de formal | PASS + onda + test aleatorio |
-| 4 | [`labs/lab04-sintesis`](labs/lab04-sintesis) | Síntesis, `.lib` y SDC | Yosys + SKY130, área vs `CW`, GLS | `netlist.v` + GLS PASS |
+| 4 | [`labs/lab04-sintesis`](labs/lab04-sintesis) | Síntesis, `.lib` y SDC | Yosys + SKY130, área vs `CW`, GLS | tabla de área + GLS PASS + `build/semaforo_netlist.v` |
 | 5 | [`labs/lab05-pnr`](labs/lab05-pnr) | Place and Route | OpenROAD por etapas + LibreLane | GDS del semáforo |
 | 6 | [`labs/lab06-sta`](labs/lab06-sta) | STA y signoff | OpenSTA con SPEF, fmax, corners, DRC/LVS | Checklist de signoff |
 

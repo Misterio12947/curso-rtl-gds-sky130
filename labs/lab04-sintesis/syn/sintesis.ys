@@ -1,0 +1,35 @@
+# =====================================================================
+#  sintesis.ys  ·  Síntesis del semáforo con Yosys + SKY130 (lab04 · Polvorón)
+#  NO LO MODIFIQUES: make entrega revisa que esté igual que en el curso.
+#
+#  Es una PLANTILLA: make synth / make netlist cambian las palabras entre
+#  arrobas (@RTL@, @LIB@, ...) y dejan el script final en build/.../sintesis.ys
+#  Ábrelo ahí para ver exactamente qué corrió.
+# =====================================================================
+
+# ---- Fase 1 · Elaboración: leer el RTL y fijar los parámetros --------
+#  Aquí los parámetros (CW, T_GREEN...) se CONGELAN: el netlist ya no los tiene.
+read_verilog @RTL@
+chparam @PARAMS@ semaforo
+hierarchy -check -top semaforo
+flatten
+
+# ---- Fase 2 · Optimización genérica (todavía sin celdas del PDK) ------
+#  proc, fsm (recodifica la máquina de estados), opt, wreduce, share...
+#  y al final compuertas genéricas ($_AND_, $_DFF_...).
+synth -top semaforo -run coarse:
+
+# ---- Fase 3 · Mapeo tecnológico: compuertas genéricas -> celdas SKY130 -
+dfflibmap -liberty @LIB@
+abc -liberty @LIB@
+
+# ---- Limpieza para place & route (sesión 5) --------------------------
+#  constantes 0/1 -> celda conb_1 (tie), buses de puertos en bits sueltos
+setundef -zero
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports
+opt_clean -purge
+
+# ---- Reportes y netlist ----------------------------------------------
+tee -o @STAT@ stat -liberty @LIB@
+write_verilog -noattr -noexpr -nohex -nodec @NETLIST@

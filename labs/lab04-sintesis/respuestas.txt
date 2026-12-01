@@ -1,0 +1,32 @@
+# =====================================================================
+#  Lab 04 · Respuestas de la parte 2 (el netlist por dentro)
+#  Escribe tu respuesta después de los dos puntos y guarda.
+#  Revisa con:  make respuestas
+#  (R1 y R2 se revisan contra TU netlist: corre antes  make netlist)
+# =====================================================================
+
+# R1. ¿Cuántos flip-flops tiene tu netlist? (todas las celdas que empiezan
+#     con df en el stat de make netlist, sumadas)
+R1:
+
+# R2. ¿Cuántos de esos flip-flops guardan el contador cnt?
+R2:
+
+# R3. Entre los dfrtp hay UN flip-flop distinto: un dfstp (con SET en vez
+#     de RESET). ¿Por qué existe?
+#     A) Es un error de Yosys: debería ser un dfrtp como los demás
+#     B) Yosys guardó el estado con un flip-flop por color, y el del verde
+#        tiene que valer 1 justo después del reset
+#     C) Es el flip-flop que recuerda que alguien apretó ped_req
+#     D) Lo pide el SDC por el set_input_delay de ped_req
+R3:
+
+# R4. En tu tabla, ¿por qué el área cambia poco o nada entre tt, ss y ff?
+#     A) Porque Yosys ignora el corner y siempre usa la .lib tt
+#     B) Porque el reloj del SDC es de 20 ns en los tres
+#     C) Porque cada celda mide lo mismo en los tres corners; lo que cambia
+#        en el .lib es el retardo y la potencia (si el total cambia, es porque
+#        la herramienta escogió otras celdas al ver otros retardos)
+#     D) Porque en ss los transistores son más grandes y en ff más chicos,
+#        y se compensan
+R4:
