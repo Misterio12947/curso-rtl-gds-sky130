@@ -1,0 +1,18 @@
+flowchart LR
+    A["celda que maneja<br/><b>slew de entrada</b><br/>(qué tan lento sube)"]
+    C["<b>tabla 2D del .lib</b><br/>renglones: slew<br/>columnas: carga<br/>(interpola)"]
+    L["cables + entradas<br/>que maneja<br/><b>carga de salida</b>"]
+    D["<b>retardo</b> de la celda"]
+    S["<b>slew de salida</b><br/>→ entrada de la<br/>siguiente celda"]
+
+    A --> C
+    L --> C
+    C --> D
+    C --> S
+
+    classDef ent fill:#C2F1C8,stroke:#000,color:#000
+    classDef tab fill:#FFC000,stroke:#000,color:#000
+    classDef sal fill:#61CBF4,stroke:#000,color:#000
+    class A,L ent
+    class C tab
+    class D,S sal

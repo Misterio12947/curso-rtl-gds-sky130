@@ -1,0 +1,25 @@
+flowchart TB
+    IN["entradas libres<br/>clk · rst_n · servir"]
+    G["<b>RTL</b><br/>(gold)"]
+    N["<b>netlist</b><br/>(gate)"]
+    EQ{"¿salidas<br/>iguales?"}
+    OK(["<b>EQUIVALENTES</b><br/>para toda secuencia"])
+    CE(["<b>contraejemplo</b><br/>la secuencia que<br/>los separa"])
+
+    IN --> G
+    IN --> N
+    G --> EQ
+    N --> EQ
+    EQ -- "siempre" --> OK
+    EQ -- "alguna vez no" --> CE
+
+    classDef ent fill:#C2F1C8,stroke:#000,color:#000
+    classDef dis fill:#61CBF4,stroke:#000,color:#000
+    classDef cmp fill:#FFC000,stroke:#000,color:#000
+    classDef ok fill:#00B050,stroke:#000,color:#fff
+    classDef mal fill:#FF3399,stroke:#000,color:#fff
+    class IN ent
+    class G,N dis
+    class EQ cmp
+    class OK ok
+    class CE mal

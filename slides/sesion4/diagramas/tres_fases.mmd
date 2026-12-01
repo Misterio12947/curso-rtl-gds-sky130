@@ -1,0 +1,19 @@
+flowchart LR
+    RTL["<b>RTL</b><br/>cuenta + 1'b1"]
+    E["<b>1 · Elaboración</b><br/>read_verilog · chparam<br/>hierarchy<br/><i>operador genérico $add</i>"]
+    O["<b>2 · Optimización</b><br/>proc · fsm · opt<br/>wreduce · techmap<br/><i>$_XOR_ · $_AND_</i>"]
+    M["<b>3 · Mapeo</b><br/>dfflibmap · abc<br/><i>xor2_1 · and3_1<br/>dfrtp_1</i>"]
+    NL(["<b>netlist</b><br/>celdas SKY130"])
+
+    RTL --> E --> O --> M --> NL
+
+    classDef cod fill:#FFFFFF,stroke:#000,color:#000
+    classDef f1 fill:#9933FF,stroke:#000,color:#fff
+    classDef f2 fill:#FF3399,stroke:#000,color:#fff
+    classDef f3 fill:#61CBF4,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class RTL cod
+    class E f1
+    class O f2
+    class M f3
+    class NL fin

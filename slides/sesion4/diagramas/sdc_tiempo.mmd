@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph ENT["Entrada · ped_req"]
+        direction LR
+        E1["FF de afuera<br/>(otro chip)"] -- "4 ns · set_input_delay" --> E2["puerto<br/>ped_req"] -- "≤ 16 ns · tu lógica" --> E3["FF de adentro"]
+    end
+    subgraph SAL["Salida · luces"]
+        direction LR
+        S1["FF de adentro"] -- "≤ 16 ns · tu lógica" --> S2["puerto<br/>red · yellow · green"] -- "4 ns · set_output_delay" --> S3["FF de afuera"]
+    end
+    ENT ~~~ SAL
+
+    classDef fuera fill:#F2F2F2,stroke:#000,color:#000
+    classDef dentro fill:#9933FF,stroke:#000,color:#fff
+    classDef pin fill:#FFC000,stroke:#000,color:#000
+    class E1,S3 fuera
+    class E3,S1 dentro
+    class E2,S2 pin

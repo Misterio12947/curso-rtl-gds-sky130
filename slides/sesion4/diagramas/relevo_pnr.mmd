@@ -1,0 +1,22 @@
+flowchart LR
+    NL["<b>netlist</b><br/>semaforo_netlist.v<br/><i>de hoy</i>"]
+    SDC[["<b>SDC</b><br/>semaforo.sdc<br/><i>lab02</i>"]]
+    LEF[("<b>LEF</b><br/>tamaño físico<br/>de cada celda")]
+    LIB[(".lib")]
+    PNR{{"<b>Place & Route</b><br/>OpenROAD · LibreLane<br/><i>Tres leches</i>"}}
+    GDS(["DEF / GDS"])
+
+    NL --> PNR
+    SDC --> PNR
+    LEF --> PNR
+    LIB --> PNR
+    PNR --> GDS
+
+    classDef hoy fill:#FFC000,stroke:#000,color:#000
+    classDef pdk fill:#C2F1C8,stroke:#000,color:#000
+    classDef herr fill:#61CBF4,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class NL,SDC hoy
+    class LEF,LIB pdk
+    class PNR herr
+    class GDS fin

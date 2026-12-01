@@ -1,0 +1,18 @@
+flowchart LR
+    A["<b>1</b> · make synth<br/>leer stat"]
+    B["<b>2</b> · make netlist<br/>los flip-flops"]
+    C["<b>3</b> · tabla<br/>CW y corners"]
+    D["<b>4</b> · make gls<br/>mismo TB,<br/>netlist"]
+    E["<b>5</b> · make equiv<br/>(opcional)"]
+    F(["make entrega"])
+
+    A --> B --> C --> D --> E --> F
+
+    classDef j fill:#9933FF,stroke:#000,color:#fff
+    classDef t fill:#FF3399,stroke:#000,color:#fff
+    classDef o fill:#F2F2F2,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class A,B,D j
+    class C t
+    class E o
+    class F fin

@@ -1,0 +1,24 @@
+flowchart LR
+    RTL["<b>RTL</b><br/>el QUÉ"]
+    LIB[(".lib<br/>CON QUÉ")]
+    SDC[["SDC<br/>QUÉ TAN RÁPIDO"]]
+    Y{{"<b>Síntesis</b><br/>Yosys · Design Compiler"}}
+    NL["<b>netlist.v</b><br/>celdas conectadas"]
+    REP["<b>reportes</b><br/>área · celdas · timing"]
+    NEXT(["sesión 5<br/>place & route"])
+
+    RTL --> Y
+    LIB --> Y
+    SDC --> Y
+    Y --> NL
+    Y --> REP
+    NL --> NEXT
+
+    classDef ent fill:#C2F1C8,stroke:#000,color:#000
+    classDef herr fill:#FFC000,stroke:#000,color:#000
+    classDef sal fill:#61CBF4,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class RTL,LIB,SDC ent
+    class Y herr
+    class NL,REP sal
+    class NEXT fin
