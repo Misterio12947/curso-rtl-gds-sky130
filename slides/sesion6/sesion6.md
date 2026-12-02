@@ -466,11 +466,11 @@ PrimeTime leyendo el SPEF de ICC2.
 
 ```bash Open Source — OpenSTA con el contador de churros
 cd slides/sesion6/ejemplos
-make sta                      # la ruta crítica en tt a 20 ns, con el SPEF de la sesión 5
-make sta RUTA=reg             # la peor registro -> registro (la de la slide)
-make barrido                  # 20 -> 10 -> 5 -> 2 -> 1 ns: ¿dónde se rompe?
-make sta PERIODO=2            # el reporte cuando ya viola
-make corners                  # tt, ss y ff a 20 ns
+make sta              # ruta crítica, tt, 20 ns
+make sta RUTA=reg     # la de "Cómo se lee un reporte"
+make barrido          # de 20 a 1 ns: ¿dónde se rompe?
+make sta PERIODO=2    # el reporte cuando ya viola
+make corners          # tt, ss y ff a 20 ns
 ```
 
 - Como **PVE** cierras el timing por corners y validas DRC/LVS para que la fábrica acepte el chip
