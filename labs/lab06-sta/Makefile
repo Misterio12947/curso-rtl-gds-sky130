@@ -27,7 +27,7 @@ help:
 	@echo "            make tabla                 revisa entrega/tabla_corners.md contra TU diseño"
 	@echo "  Parte 4   make signoff               lee el run de LibreLane del lab05 -> entrega/signoff_librelane.json"
 	@echo "            make checklist             revisa entrega/checklist_signoff.md"
-	@echo "  Final     make entrega               ¿está lista tu entrega? (~30 s)"
+	@echo "  Final     make entrega               ¿está lista tu entrega? (~1 min)"
 	@echo "            make clean                 borra build/ (no toca el lab05)"
 
 check humo:

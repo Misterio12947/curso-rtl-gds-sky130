@@ -179,9 +179,9 @@ Fíjate en tres cosas:
 ### 2.2 El periodo mínimo y la fmax
 
 Cada `make sta` imprime una estimación: **periodo mínimo ≈ T − WNS** (el periodo que probaste
-menos el peor slack). Pruébala con el comando que te sugiere y repite hasta que el slack de setup
-quede **entre 0 y 0.005 ns**: ese es tu periodo mínimo en tt. Casi siempre bastan una o dos
-vueltas. La estimación es exacta para una ruta registro → registro; si la ruta crítica toca un
+menos el peor slack) y, en el renglón de abajo, el comando para probarla. Cópialo **solo a él**
+(desde `make`) y repite hasta que el slack de setup quede **entre 0 y 0.005 ns**: `make sta` te
+avisa en verde que ese es tu periodo mínimo. Casi siempre bastan dos o tres vueltas. La estimación es exacta para una ruta registro → registro; si la ruta crítica toca un
 puerto, el I/O delay también se movió y hace falta otra vuelta.
 
 ```text
@@ -264,7 +264,7 @@ git push
 make entrega
 ```
 
-`make entrega` (~30 s) vuelve a correr el place & route del lab05 con tu RTL, el STA en tt, ss
+`make entrega` (~1 min) vuelve a correr el place & route del lab05 con tu RTL, el STA en tt, ss
 y ff con tu SPEF, y revisa respuestas, tabla, checklist, rama, commits y push. Debe terminar en
 `LISTO para entregar`.
 

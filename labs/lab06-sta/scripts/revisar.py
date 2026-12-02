@@ -269,8 +269,12 @@ def cmd_sta():
     else:
         print(f"{V}== CUMPLE a {fmt(periodo)} ns: los dos slacks son positivos =={N}")
     estimado = periodo - s["setup_ns"]
-    print(f"   Periodo mínimo estimado = T - WNS = {fmt(periodo)} - ({s['setup_ns']:.3f}) = {estimado:.3f} ns"
-          f"   ->  pruébalo:  make sta PERIODO={estimado:.3f}" + (f" CORNER={corner}" if corner != "tt" else ""))
+    if 0 <= s["setup_ns"] <= 0.005:
+        print(f"{V}   Slack entre 0 y 0.005: {fmt(periodo)} ns es tu periodo mínimo en {corner} "
+              f"(fmax = 1000 / {fmt(periodo)} = {1000 / periodo:.1f} MHz){N}")
+    else:
+        print(f"   Periodo mínimo estimado = T - WNS = {fmt(periodo)} - ({s['setup_ns']:.3f}) = {estimado:.3f} ns. Pruébalo:")
+        print(f"   make sta " + (f"CORNER={corner} " if corner != "tt" else "") + f"PERIODO={estimado:.3f}")
     print(f"   Lee el reporte:  gedit {out}/setup.rpt &    (hold: {out}/hold.rpt)")
     return 0
 
@@ -517,8 +521,12 @@ def signoff_de(m, run):
 
 def reportes_ll(run):
     """Dónde están los reportes de cada revisión dentro del run (el último de cada paso)."""
+    def paso(p):                                  # 9-xxx antes que 10-xxx
+        m = re.match(r"(\d+)-", p.relative_to(run).parts[0])
+        return int(m.group(1)) if m else 0
+
     def uno(patron):
-        f = sorted(run.glob(patron))
+        f = sorted(run.glob(patron), key=paso)
         return str(f[-1].relative_to(LAB)) if f else None
     return {
         "STA por corner": uno("*-openroad-stapostpnr/summary.rpt"),
