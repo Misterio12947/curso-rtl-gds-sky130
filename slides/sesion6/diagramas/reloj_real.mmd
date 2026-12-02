@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph I["Antes del CTS · reloj <b>ideal</b>"]
+      direction TB
+      C1(["clk"]) --> A1["FF lanza<br/>t = 0"]
+      C1 --> B1["FF captura<br/>t = 0"]
+    end
+    subgraph R["Después del CTS · reloj <b>propagado</b>"]
+      direction TB
+      C2(["clk"]) --> BUF["árbol de clkbuf<br/>(latencia)"]
+      BUF --> A2["FF lanza<br/>t = 0.30"]
+      BUF --> B2["FF captura<br/>t = 0.35"]
+    end
+    I --> R
+    K(["skew = 0.35 − 0.30 = 0.05 ns"])
+    R --> K
+
+    classDef pin fill:#FFC000,stroke:#000,color:#000
+    classDef ff fill:#DDEBF7,stroke:#000,color:#000
+    classDef buf fill:#00B050,stroke:#000,color:#fff
+    classDef k fill:#FF3399,stroke:#000,color:#fff
+    class C1,C2 pin
+    class A1,B1,A2,B2 ff
+    class BUF buf
+    class K k

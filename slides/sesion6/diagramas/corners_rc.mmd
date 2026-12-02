@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph PVT["Celdas · <b>.lib</b> (PVT)"]
+      direction TB
+      SS["<b>ss</b> 100 °C · 1.60 V<br/>lento"]
+      TT["<b>tt</b> 25 °C · 1.80 V<br/>típico"]
+      FF["<b>ff</b> −40 °C · 1.95 V<br/>rápido"]
+    end
+    subgraph RC["Cables · <b>SPEF</b> (RC)"]
+      direction TB
+      MAX["<b>max</b><br/>más R y C"]
+      NOM["<b>nom</b>"]
+      MIN["<b>min</b><br/>menos R y C"]
+    end
+    X{{"3 × 3 = <b>9 corners</b><br/>(LibreLane)"}}
+    PVT --> X
+    RC --> X
+    X --> SET(["setup: el peor es ss + max"])
+    X --> HOL(["hold: el peor es ff + min"])
+
+    classDef lento fill:#FF3399,stroke:#000,color:#fff
+    classDef tipico fill:#FFFFFF,stroke:#000,color:#000
+    classDef rapido fill:#61CBF4,stroke:#000,color:#000
+    classDef x fill:#FFC000,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class SS,MAX lento
+    class TT,NOM tipico
+    class FF,MIN rapido
+    class X x
+    class SET,HOL fin

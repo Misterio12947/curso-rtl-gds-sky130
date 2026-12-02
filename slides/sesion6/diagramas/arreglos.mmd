@@ -1,0 +1,28 @@
+flowchart TB
+    V{{"¿Qué violó?"}}
+    S["<b>Setup</b> · llega tarde<br/>hay que hacer la ruta <b>más rápida</b>"]
+    H["<b>Hold</b> · llega muy pronto<br/>hay que hacer la ruta <b>más lenta</b>"]
+    S1["resizing: _1 → _2, _4"]
+    S2["buffering de cables largos"]
+    S3["reestructurar la lógica<br/>o pipelining"]
+    S4["relajar el reloj<br/>(último recurso)"]
+    H1["insertar buffers de retardo<br/>(delay cells)"]
+    H2["no se arregla<br/>con frecuencia"]
+
+    V --> S
+    V --> H
+    S --> S1
+    S --> S2
+    S --> S3
+    S --> S4
+    H --> H1
+    H --> H2
+
+    classDef q fill:#FFC000,stroke:#000,color:#000
+    classDef s fill:#FF3399,stroke:#000,color:#fff
+    classDef h fill:#61CBF4,stroke:#000,color:#000
+    classDef a fill:#FFFFFF,stroke:#000,color:#000
+    class V q
+    class S s
+    class H h
+    class S1,S2,S3,S4,H1,H2 a

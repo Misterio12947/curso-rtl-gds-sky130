@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph A[" "]
+      direction LR
+      M["<b>1 · PDK y Linux</b><br/><i>Masa madre</i>"] --> R["<b>2 · RTL</b><br/><i>Churros</i>"] --> V["<b>3 · Verificación</b><br/><i>Flan + Gelatina</i>"]
+    end
+    subgraph B[" "]
+      direction LR
+      S["<b>4 · Síntesis</b><br/><i>Polvorón</i>"] --> P["<b>5 · Place & Route</b><br/><i>Tres leches</i>"] --> T["<b>6 · STA / signoff</b><br/><i>Cajeta</i>"]
+    end
+    subgraph C[" "]
+      direction LR
+      G(["<b>GDSII</b>"]) -.-> TT(["Tiny Tapeout:<br/>el mismo flujo hasta la fábrica"])
+    end
+    A --> B --> C
+
+    classDef p fill:#FFC000,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    classDef tt fill:#9933FF,stroke:#000,color:#fff
+    class M,R,V,S,P,T p
+    class G fin
+    class TT tt
+    style A fill:none,stroke:none
+    style B fill:none,stroke:none
+    style C fill:none,stroke:none

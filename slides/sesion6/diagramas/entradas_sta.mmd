@@ -1,0 +1,24 @@
+flowchart TB
+    NL["<b>netlist ruteado</b><br/>las celdas y cómo se conectan<br/>(con los buffers del PnR)"]
+    LIB["<b>.lib del corner</b><br/>cuánto tarda cada celda<br/>tt · ss · ff"]
+    SDC[["<b>SDC</b><br/>el plazo: reloj<br/>y márgenes de E/S"]]
+    SPEF["<b>SPEF</b><br/>R y C de cada cable<br/>(de Tres leches)"]
+    STA{{"<b>STA</b><br/>OpenSTA · PrimeTime"}}
+    R1(["<b>slack</b> por ruta"])
+    R2(["<b>WNS · TNS</b>"])
+    R3(["reportes:<br/>ruta crítica"])
+
+    NL --> STA
+    LIB --> STA
+    SDC --> STA
+    SPEF --> STA
+    STA --> R1
+    STA --> R2
+    STA --> R3
+
+    classDef ent fill:#FFC000,stroke:#000,color:#000
+    classDef herr fill:#61CBF4,stroke:#000,color:#000
+    classDef sal fill:#00B050,stroke:#000,color:#fff
+    class NL,LIB,SDC,SPEF ent
+    class STA herr
+    class R1,R2,R3 sal

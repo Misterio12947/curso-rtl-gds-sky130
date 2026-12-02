@@ -10,7 +10,7 @@ LAB_TARGETS := check rutas git-check pdk celda klayout entrega preguntas lint sh
                guardado wave respuestas captura cocotb wave-cocotb mutantes formal formal-bug formal-wave \
                synth netlist tabla gls gls-cocotb equiv equiv-bug eqy \
                floorplan pdn place cts route salidas gds pnr gui capturas util librelane \
-               librelane-resumen comparacion
+               librelane-resumen comparacion entradas sta signoff checklist
 .PHONY: $(LAB_TARGETS)
 
 help:

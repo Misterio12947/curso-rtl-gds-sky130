@@ -1,0 +1,17 @@
+flowchart LR
+    Q["<b>FF/CLK → Q</b><br/>arco de celda<br/><i>.lib</i>"]
+    N1["cable<br/>arco de red<br/><i>SPEF</i>"]
+    G1["<b>nand2</b> A → Y<br/>arco de celda"]
+    N2["cable<br/><i>SPEF</i>"]
+    G2["<b>a21oi</b> B1 → Y<br/>arco de celda"]
+    N3["cable<br/><i>SPEF</i>"]
+    D(["<b>FF/D</b><br/>setup y hold<br/><i>.lib</i>"])
+
+    Q --> N1 --> G1 --> N2 --> G2 --> N3 --> D
+
+    classDef celda fill:#61CBF4,stroke:#000,color:#000
+    classDef red fill:#FFFFFF,stroke:#000,color:#000,stroke-dasharray: 4 3
+    classDef fin fill:#FFC000,stroke:#000,color:#000
+    class Q,G1,G2 celda
+    class N1,N2,N3 red
+    class D fin

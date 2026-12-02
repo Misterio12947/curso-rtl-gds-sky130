@@ -1,0 +1,16 @@
+flowchart LR
+    A["<b>1</b> · leer un reporte<br/>con y sin SPEF"]
+    B["<b>2</b> · romper el timing<br/>20 → 10 → 2 → 1 ns<br/>y la fmax"]
+    C["<b>3</b> · multi-corner<br/>ss y ff"]
+    D["<b>4</b> · signoff<br/>LibreLane y checklist"]
+    E["cierre<br/>proyecto final"]
+    F(["make entrega"])
+
+    A --> B --> C --> D --> E --> F
+
+    classDef j fill:#9933FF,stroke:#000,color:#fff
+    classDef t fill:#FF3399,stroke:#000,color:#fff
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class A,D,E j
+    class B,C t
+    class F fin

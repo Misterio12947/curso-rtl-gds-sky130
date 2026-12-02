@@ -1,0 +1,44 @@
+# =====================================================================
+#  Lab 06 · Respuestas (STA y signoff)
+#  Escribe tu respuesta después de los dos puntos y guarda.
+#  Revisa con:  make respuestas
+#  (R1 a R4 se revisan contra TU netlist y TU SPEF: corre antes  make sta)
+# =====================================================================
+
+# R1. Parte 1: en el reporte de setup de  make sta  (tt, 20 ns, con SPEF),
+#     ¿cuál es el Startpoint de la ruta crítica? Cópialo como sale
+#     (un puerto como ped_req, o una instancia como _52_).
+R1:
+
+# R2. Del mismo reporte, ¿cuál es el Endpoint? (p. ej. _47_/D)
+R2:
+
+# R3. ¿De qué tipo es esa ruta crítica a 20 ns?
+#     A) entrada -> registro   (empieza en un puerto de entrada)
+#     B) registro -> registro
+#     C) registro -> salida    (termina en una luz)
+#     D) entrada -> salida
+R3:
+
+# R4. Parte 2: con tu periodo mínimo en tt, ¿de qué tipo es la ruta que
+#     limita la fmax? (mismas opciones que R3)
+R4:
+
+# R5. Parte 2: compara el peor hold a 20 ns contra el de 1 ns. También
+#     bajó, aunque el layout es el mismo. ¿Por qué?
+#     A) Porque el hold depende del periodo igual que el setup
+#     B) Porque la copia del SDC también bajó el input delay de ped_req (20 %
+#        del periodo): el dato de entrada llega antes. Entre dos flip-flops
+#        el hold se compara contra el MISMO flanco y no depende del periodo
+#     C) Porque con el reloj más rápido el árbol de reloj tiene más skew
+#     D) Porque el SPEF cambia con el periodo
+R5:
+
+# R6. Parte 3: ¿por qué setup se firma en ss y hold en ff?
+#     A) Porque ss y ff son los corners más baratos de fabricar
+#     B) Porque el SPEF solo vale en ss y en ff
+#     C) En ss (100 °C, 1.60 V) las celdas son más lentas: es el peor caso
+#        para llegar a tiempo; en ff (-40 °C, 1.95 V) son más rápidas: es el
+#        peor caso para no pisar el dato
+#     D) Porque en ss las celdas son más chicas y en ff más grandes
+R6:

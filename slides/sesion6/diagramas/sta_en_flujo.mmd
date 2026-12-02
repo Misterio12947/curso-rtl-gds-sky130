@@ -1,0 +1,16 @@
+flowchart LR
+    RTL["<b>RTL</b><br/><i>Churros</i>"]
+    V["<b>Verificación</b><br/><i>Flan + Gelatina</i>"]
+    S["<b>Síntesis</b><br/>netlist<br/><i>Polvorón</i>"]
+    P["<b>Place & Route</b><br/>layout<br/><i>Tres leches</i>"]
+    T["<b>STA / signoff</b><br/>¿se puede fabricar?<br/><i>Cajeta</i>"]
+    G(["<b>GDSII</b><br/>a la fábrica"])
+
+    RTL --> V --> S --> P --> T --> G
+
+    classDef cod fill:#FFFFFF,stroke:#000,color:#000
+    classDef hoy fill:#FFC000,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class RTL,V,S,P cod
+    class T hoy
+    class G fin

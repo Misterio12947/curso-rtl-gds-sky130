@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph H["<b>Hold</b> · ¿no pisa el dato del MISMO flanco?"]
+      direction LR
+      HA["<b>arrival</b><br/>flanco 0 + latencia de lanzamiento<br/>+ clk→Q + lógica + cables"]
+      HR["<b>required</b><br/>flanco 0 + latencia de captura<br/>+ t<sub>hold</sub> + incertidumbre"]
+      HS(["slack = arrival − required"])
+      HA --> HS
+      HR --> HS
+    end
+    subgraph S["<b>Setup</b> · ¿llega a tiempo al SIGUIENTE flanco?"]
+      direction LR
+      SA["<b>arrival</b><br/>flanco 0 + latencia de lanzamiento<br/>+ clk→Q + lógica + cables"]
+      SR["<b>required</b><br/>flanco T + latencia de captura<br/>− t<sub>setup</sub> − incertidumbre"]
+      SS(["slack = required − arrival"])
+      SA --> SS
+      SR --> SS
+    end
+
+    classDef arr fill:#61CBF4,stroke:#000,color:#000
+    classDef req fill:#FFC000,stroke:#000,color:#000
+    classDef sl fill:#00B050,stroke:#000,color:#fff
+    class SA,HA arr
+    class SR,HR req
+    class SS,HS sl

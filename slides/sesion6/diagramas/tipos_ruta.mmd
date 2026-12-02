@@ -1,0 +1,15 @@
+flowchart LR
+    IN(["<b>puerto de entrada</b><br/>ped_req, servir…"])
+    FF1["<b>FF</b><br/>lanza"]
+    FF2["<b>FF</b><br/>captura"]
+    OUT(["<b>puerto de salida</b><br/>luces, cuenta…"])
+
+    IN -- "<b>in → reg</b><br/>lógica" --> FF1
+    FF1 -- "<b>reg → reg</b><br/>lógica" --> FF2
+    FF2 -- "<b>reg → out</b><br/>lógica" --> OUT
+    IN -. "<b>in → out</b> · combinacional pura" .-> OUT
+
+    classDef port fill:#FFC000,stroke:#000,color:#000
+    classDef ff fill:#9933FF,stroke:#000,color:#fff
+    class IN,OUT port
+    class FF1,FF2 ff

@@ -1,0 +1,20 @@
+flowchart TB
+    T["<b>STA</b><br/>setup y hold limpios<br/>en <b>todos</b> los corners"]
+    E["slew · cap · fanout<br/>sin violaciones"]
+    D["<b>DRC</b><br/>Magic y KLayout en 0"]
+    L["<b>LVS</b><br/>layout = netlist"]
+    A["<b>Antenas</b><br/>en 0"]
+    G(["<b>GDS listo</b><br/>para fabricar"])
+
+    T --> G
+    E --> G
+    D --> G
+    L --> G
+    A --> G
+
+    classDef t fill:#61CBF4,stroke:#000,color:#000
+    classDef f fill:#FFC000,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class T,E t
+    class D,L,A f
+    class G fin
