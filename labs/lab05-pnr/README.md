@@ -320,6 +320,8 @@ minutos: el place & route es más lento que la síntesis.
 | La GUI no regresa a la terminal | Cierra la ventana de OpenROAD |
 | `make librelane`: `config.json no es JSON válido` | Revisa comas y comillas; la última línea antes de `}` no lleva coma |
 | `make librelane`: `CLOCK_PERIOD = '20'` en MAL | El número va sin comillas: `20` |
+| `make klayout`: no se ven bien las capas, o carga librerías `sg13g2` | Tu terminal quedó con el PDK de IHP: `make klayout` ya pone el entorno de sky130; si abres KLayout a mano, antes `sak-pdk sky130A` |
+| KLayout imprime `ERROR: no PDK info found for tech sky130A[1]` | Lo imprimen las macros de sky130 de KLayout; el GDS se ve bien: se ignora |
 | `make comparacion`: no cuadra B | Copia los números de `entrega/librelane_metrics.json` del run más nuevo |
 | `make entrega`: `librelane_metrics.json con commit` en MAL | `git add entrega/librelane_metrics.json` y commit |
 

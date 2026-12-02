@@ -408,7 +408,7 @@ def cmd_util():
         print(f"{A}== Con {util} % se rompió en la etapa {fallo}: anótalo en tu tabla =={N}")
         return 0
     print(f"   core {d['core']:.2f} µm² · {d['filas']} filas · utilización real {d['util_real']:.1f} % · "
-          f"routing global {d['uso_grt']} % · 1.ª pasada {d['drc_inicial']} · DRC final {d['drc']}")
+          f"routing global {d['uso_grt']} % · cable {d['cable']} µm · DRC final {d['drc']}")
     print(f"{V}== Anota el renglón de {util} % en {TABLA} =={N}")
     return 0
 
@@ -486,8 +486,8 @@ def numero(texto):
         return None
 
 
-COLS_T = ["core", "filas", "util_real", "uso_grt", "drc_inicial", "drc"]
-TOL = {"core": 0.01, "filas": 0, "util_real": 0.15, "uso_grt": 0.01, "drc_inicial": 0, "drc": 0}
+COLS_T = ["core", "filas", "util_real", "uso_grt", "cable", "drc"]
+TOL = {"core": 0.01, "filas": 0, "util_real": 0.15, "uso_grt": 0.01, "cable": 0.5, "drc": 0}
 
 
 def tabla_datos(base="build", mostrar=False):
@@ -518,7 +518,7 @@ def tabla_datos(base="build", mostrar=False):
         if malos:
             res.append((False, f"{et}: no cuadra {', '.join(malos)} con tu corrida", f"make util UTIL={u}"))
         else:
-            res.append((True, f"{et}: core {v[0]} µm², {int(v[1])} filas, 1.ª pasada {int(v[4])}, DRC {int(v[5])}", ""))
+            res.append((True, f"{et}: core {v[0]} µm², {int(v[1])} filas, cable {v[4]} µm, DRC {int(v[5])}", ""))
     obs = texto.split("## Qué se rompió primero", 1)[-1] if "## Qué se rompió primero" in texto else ""
     obs = re.sub(r"<!--.*?-->", "", obs, flags=re.S).strip()
     res.append((len(obs) >= 40, "Tabla: escribiste qué se rompió primero",
@@ -645,8 +645,14 @@ def cmd_klayout():
         print(f"{R}== No hay GDS {cual}: corre antes  " + ("make librelane" if cual == "librelane" else "make gds") + f" =={N}")
         return 1
     cmd = ["klayout", "-nn", p["KLAYOUT_LYT"], "-l", p["KLAYOUT_LYP"], str(g.relative_to(LAB))]
-    print(f"$ {' '.join(cmd)}")
-    return subprocess.call(cmd, cwd=LAB)
+    # Mismo entorno que 'sak-pdk sky130A': si el contenedor arrancó con otro PDK (IHP),
+    # KLayout carga sus librerías y macros en lugar de las de sky130.
+    pdk_dir = Path(p["PDK_ROOT"]) / p.get("PDK", "sky130A")
+    env = dict(os.environ, PDK_ROOT=p["PDK_ROOT"], PDK=pdk_dir.name, PDKPATH=str(pdk_dir),
+               STD_CELL_LIBRARY="sky130_fd_sc_hd",
+               KLAYOUT_PATH=f"{Path.home() / '.klayout'}:{pdk_dir / 'libs.tech' / 'klayout'}")
+    print(f"$ KLAYOUT_PATH=... {' '.join(cmd)}")
+    return subprocess.call(cmd, cwd=LAB, env=env)
 
 
 # ---------------------------------------------------------------------
