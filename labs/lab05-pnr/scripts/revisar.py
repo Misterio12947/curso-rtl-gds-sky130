@@ -248,8 +248,8 @@ def completa_route(d, log, mostrar):
     (d / "5_route.json").write_text(json.dumps(m, indent=1))
     if mostrar:
         print(f"  · routing global: {m.get('uso_grt')} % de las pistas usadas, overflow {m.get('overflow_grt')}")
-        print(f"  · routing detallado: {m.get('drc_inicial')} violaciones en la 1.ª pasada, "
-              f"{m.get('pasadas')} pasadas hasta {m.get('drc')}")
+        print(f"  · routing detallado: violaciones en la 1.ª pasada = {m.get('drc_inicial')} · "
+              f"pasadas = {m.get('pasadas')} · al final = {m.get('drc')}")
         print(f"  · largo total de cable: {m.get('cable_um')} µm")
 
 
