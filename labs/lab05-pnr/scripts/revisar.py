@@ -776,7 +776,8 @@ def cmd_entrega():
         rep(drc == 0, f"DRC de Magic sobre tu GDS: {drc}", "make gds y lee build/u35/magic.log")
         s = lee_json(run, "6_salidas")
         rep(s.get("wns_ns", -1) >= 0 and s.get("hold_ns", -1) >= 0,
-            f"Timing con parásitos reales: setup {s.get('wns_ns')} ns · hold {s.get('hold_ns')} ns", "make salidas")
+            f"Timing con parásitos reales: setup {s.get('wns_ns', 0):.3f} ns · hold {s.get('hold_ns', 0):.3f} ns",
+            "make salidas")
 
     datos = respuestas_datos(run)
     bien = sum(1 for d in datos if d[2])
