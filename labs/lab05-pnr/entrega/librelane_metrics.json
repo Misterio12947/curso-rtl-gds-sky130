@@ -1,0 +1,14 @@
+{
+  "run": "librelane/runs/lab05",
+  "celdas_logicas": 54,
+  "area_logica_um2": 593.069,
+  "die_um2": 2822.83,
+  "drc_ruteo": 0,
+  "wns_ns": 14.031,
+  "celdas": 168,
+  "core_um2": 1301.25,
+  "drc_magic": 0,
+  "drc_klayout": null,
+  "lvs": 0,
+  "hold_ns": 0.305
+}

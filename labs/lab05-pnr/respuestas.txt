@@ -7,15 +7,15 @@
 
 # R1. Floorplan: ¿cuántas filas de celdas tiene tu core al 35 %?
 #     (lo imprime make floorplan; en la GUI son las franjas horizontales)
-R1:
+R1: 13
 
 # R2. Placement: ¿cuántas tapcells (sky130_fd_sc_hd__tapvpwrvgnd_1) insertó
 #     la etapa 3? (no cuentes los endcaps)
-R2:
+R2: 15
 
 # R3. CTS: ¿cuántos buffers de reloj agregó clock_tree_synthesis?
 #     (sus instancias se llaman clkbuf_...)
-R3:
+R3: 3
 
 # R4. make cts imprime el hold antes y después del árbol de reloj. ¿Por qué
 #     el hold se revisa (y se arregla) hasta esta etapa?
@@ -25,7 +25,7 @@ R3:
 #        distinta (skew) y una ruta corta puede pisar el dato
 #     C) Porque las tapcells agregan retardo a las rutas de datos
 #     D) Porque el routing agrega capacitancia y las señales se aceleran
-R4:
+R4: B
 
 # R5. En el experimento de utilización (parte A.6), ¿qué se rompió primero
 #     al apretar el core?
@@ -34,4 +34,4 @@ R4:
 #        de 100 % y las celdas ya no cupieron en las filas
 #     C) El timing: los cables largos volvieron negativo el slack de setup
 #     D) El PDN: los stripes de met4 y met5 ya no cupieron en el core
-R5:
+R5: B

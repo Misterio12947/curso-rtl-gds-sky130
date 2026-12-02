@@ -14,11 +14,16 @@ tu corrida y tu run.
 
 | Flujo | Celdas lógicas | Área lógica (µm²) | Die (µm²) | DRC | WNS setup (ns) |
 | --- | --- | --- | --- | --- | --- |
-| A · OpenROAD a mano |  |  |  |  |  |
-| B · LibreLane |  |  |  |  |  |
+| A · OpenROAD a mano | 48 | 497.98 | 2763.08 | 0 | 15.109 |
+| B · LibreLane | 54 | 593.07 | 2822.83 | 0 | 14.031 |
 
 ## Qué cambia
 
 <!-- 2 o 3 renglones en tus palabras: ¿por qué no salen los mismos números si es el mismo RTL y
      el mismo PDK? Pista: ¿de dónde sale el netlist de cada uno? ¿qué hace LibreLane que tu
      script no hace? -->
+
+El RTL y el PDK son los mismos, pero el netlist no: LibreLane vuelve a sintetizar con su propio
+script de Yosys, y su placement y su CTS agregan más buffers (de reloj y de reparación de
+timing), por eso tiene más celdas lógicas y un poco menos de slack. Además calcula el core con
+otras reglas, así que el die sale algo más grande. Los dos terminan con DRC en 0 y timing limpio.

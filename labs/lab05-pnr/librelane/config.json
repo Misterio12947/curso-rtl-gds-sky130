@@ -4,11 +4,11 @@
     "flow": "Classic"
   },
 
-  "DESIGN_NAME": "TODO",
-  "VERILOG_FILES": "TODO",
-  "CLOCK_PORT": "TODO",
-  "CLOCK_PERIOD": "TODO",
-  "FP_CORE_UTIL": "TODO",
+  "DESIGN_NAME": "semaforo",
+  "VERILOG_FILES": ["dir::../../../common/rtl/semaphore/rtl/semaphore.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "FP_CORE_UTIL": 35,
 
   "PNR_SDC_FILE": "dir::../../../common/sdc/semaforo.sdc",
   "SIGNOFF_SDC_FILE": "dir::../../../common/sdc/semaforo.sdc",
