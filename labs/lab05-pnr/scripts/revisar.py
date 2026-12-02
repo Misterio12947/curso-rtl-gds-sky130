@@ -188,8 +188,7 @@ def corre_etapa(etapa, run, util, mostrar=True):
     d.mkdir(parents=True, exist_ok=True)
     if i > 0:
         previa = ETAPAS[i - 1]
-        if not (d / f"{previa}.odb").exists() or not (d / f"{previa}.json").exists() \
-                or not etapa_al_dia(d, previa):
+        if not etapa_al_dia(d, previa):
             if not corre_etapa(previa, run, util, mostrar):
                 return False
     elif not asegura_netlist(mostrar):
@@ -258,8 +257,16 @@ def etapa_al_dia(d, etapa):
     odb = d / (f"{etapa}.odb" if etapa != "6_salidas" else "6_salidas.json")
     if not odb.exists():
         return False
+    if not (d / f"{etapa}.json").exists():
+        return False
     t = odb.stat().st_mtime
     fuentes = [LAB / NETLIST, LAB / SDC, LAB / f"pnr/{etapa}.tcl", LAB / "pnr/comun.tcl"]
+    i = ETAPAS.index(etapa)
+    if i > 0:
+        previa = ETAPAS[i - 1]
+        if not etapa_al_dia(d, previa):
+            return False
+        fuentes.append(d / f"{previa}.odb")
     return all(not f.exists() or f.stat().st_mtime <= t for f in fuentes)
 
 
@@ -275,7 +282,7 @@ def gds(run, mostrar=True):
     """Magic: DEF -> GDS y conteo del DRC. Regresa (ok, drc)."""
     p = pdk()
     d = LAB / run
-    if not (d / "semaforo.def").exists():
+    if not (d / "semaforo.def").exists() or not etapa_al_dia(d, "6_salidas"):
         if not corre_etapa("6_salidas", run, int(str(run).rsplit("u", 1)[-1]), mostrar):
             return False, None
     (d / "semaforo.gds").unlink(missing_ok=True)
@@ -383,6 +390,8 @@ def corre_util(util, base="build", mostrar=True):
     """Floorplan a routing con otra utilización. Regresa (etapa_que_falló | None, datos)."""
     run = run_dir(util, base)
     for e in ETAPAS[:5]:
+        if etapa_al_dia(LAB / run, e):
+            continue
         if not corre_etapa(e, run, util, mostrar):
             return e, None
     fp, pl, rt = lee_json(run, "1_floorplan"), lee_json(run, "3_place"), lee_json(run, "5_route")
