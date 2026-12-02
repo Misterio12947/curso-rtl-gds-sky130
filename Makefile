@@ -8,7 +8,9 @@ S  ?=
 .PHONY: help humo slides slides-forzar clean-slides
 LAB_TARGETS := check rutas git-check pdk celda klayout entrega preguntas lint show sim latch \
                guardado wave respuestas captura cocotb wave-cocotb mutantes formal formal-bug formal-wave \
-               synth netlist tabla gls gls-cocotb equiv equiv-bug eqy
+               synth netlist tabla gls gls-cocotb equiv equiv-bug eqy \
+               floorplan pdn place cts route salidas gds pnr gui capturas util librelane \
+               librelane-resumen comparacion
 .PHONY: $(LAB_TARGETS)
 
 help:

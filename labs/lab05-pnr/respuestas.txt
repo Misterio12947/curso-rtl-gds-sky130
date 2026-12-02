@@ -1,0 +1,37 @@
+# =====================================================================
+#  Lab 05 · Respuestas de la parte A (place & route por etapas)
+#  Escribe tu respuesta después de los dos puntos y guarda.
+#  Revisa con:  make respuestas
+#  (R1, R2 y R3 se revisan contra TU corrida al 35 %: corre antes  make route)
+# =====================================================================
+
+# R1. Floorplan: ¿cuántas filas de celdas tiene tu core al 35 %?
+#     (lo imprime make floorplan; en la GUI son las franjas horizontales)
+R1:
+
+# R2. Placement: ¿cuántas tapcells (sky130_fd_sc_hd__tapvpwrvgnd_1) insertó
+#     la etapa 3? (no cuentes los endcaps)
+R2:
+
+# R3. CTS: ¿cuántos buffers de reloj agregó clock_tree_synthesis?
+#     (sus instancias se llaman clkbuf_...)
+R3:
+
+# R4. make cts imprime el hold antes y después del árbol de reloj. ¿Por qué
+#     el hold se revisa (y se arregla) hasta esta etapa?
+#     A) Porque CTS baja el periodo del reloj de 20 ns a 10 ns
+#     B) Porque antes el reloj era ideal (llega a todos los FF al mismo
+#        tiempo); con el árbol real cada FF recibe el flanco a una hora
+#        distinta (skew) y una ruta corta puede pisar el dato
+#     C) Porque las tapcells agregan retardo a las rutas de datos
+#     D) Porque el routing agrega capacitancia y las señales se aceleran
+R4:
+
+# R5. En el experimento de utilización (parte A.6), ¿qué se rompió primero
+#     al apretar el core?
+#     A) El routing: no hubo pistas suficientes y quedaron violaciones de DRC
+#     B) El placement: con las tapcells y los endcaps la utilización real pasó
+#        de 100 % y las celdas ya no cupieron en las filas
+#     C) El timing: los cables largos volvieron negativo el slack de setup
+#     D) El PDN: los stripes de met4 y met5 ya no cupieron en el core
+R5:

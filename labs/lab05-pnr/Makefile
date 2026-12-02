@@ -1,46 +1,51 @@
-# Lab 05 · Place and Route
-# ESQUELETO: los objetivos se implementan en la conversación de la sesión 5.
-# Regla: se corre desde esta carpeta y solo usa rutas relativas.
-
-ROOT   := ../..
-RTL    := $(ROOT)/common/rtl/semaphore/rtl/semaphore.v
-TB     := $(ROOT)/common/rtl/semaphore/tb/tb_semaphore.v
-SDC    := $(ROOT)/common/sdc/semaforo.sdc
+# =====================================================================
+#  Lab 05 · Place & Route (Tres leches): OpenROAD por etapas + LibreLane
+#  Se corre DESDE ESTA CARPETA:  cd labs/lab05-pnr && make help
+#  Regla del curso: solo rutas relativas (el PDK lo encuentra scripts/env.sh).
+# =====================================================================
+SHELL := /bin/bash
+PY    := python3 scripts/revisar.py
+UTIL  ?= 35
+ETAPA ?= 5_route
+GDS   ?= manual
+export UTIL ETAPA GDS
 
 .DEFAULT_GOAL := help
-.PHONY: help floorplan pdn place cts route gui librelane clean
+ETAPAS := floorplan pdn place cts route salidas
+.PHONY: help humo check netlist $(ETAPAS) gds pnr gui capturas util klayout \
+        respuestas tabla librelane librelane-resumen comparacion entrega clean
 
 help:
-	@echo "Lab 05 · objetivos (pendientes de implementar):"
-	@echo "  make floorplan"
-	@echo "  make pdn"
-	@echo "  make place"
-	@echo "  make cts"
-	@echo "  make route"
-	@echo "  make gui"
-	@echo "  make librelane"
-	@echo "  make clean"
+	@echo "Lab 05 · Place & Route   (entra: ../lab04-sintesis/build/semaforo_netlist.v + ../../common/sdc/semaforo.sdc)"
+	@echo "  Arranque  make check            herramientas, PDK, netlist y rama"
+	@echo "            make netlist          trae (o regenera) el netlist del lab04"
+	@echo "  Parte A   make floorplan        1 · die, core, filas y pines        -> build/u35/1_floorplan.odb"
+	@echo "            make pdn              2 · malla de power (pdngen)         -> 2_pdn.odb"
+	@echo "            make place            3 · tapcells + placement            -> 3_place.odb"
+	@echo "            make cts              4 · árbol de reloj + hold           -> 4_cts.odb"
+	@echo "            make route            5 · routing global y detallado      -> 5_route.odb"
+	@echo "            make salidas          6 · SPEF, DEF y timing con cables reales"
+	@echo "            make gds              el GDS con Magic + su DRC"
+	@echo "            make gui ETAPA=3_place   abre una etapa en la GUI de OpenROAD"
+	@echo "            make klayout          abre tu GDS en KLayout (GDS=librelane para el de la parte B)"
+	@echo "            make respuestas       revisa respuestas.txt"
+	@echo "            make capturas         una imagen por etapa -> entrega/capturas/"
+	@echo "  A.6       make util UTIL=60     floorplan a routing con otra utilización (build/u60/)"
+	@echo "            make tabla            revisa entrega/tabla_utilizacion.md contra TU netlist"
+	@echo "  Parte B   make librelane        el flujo automático con librelane/config.json"
+	@echo "            make comparacion      revisa entrega/comparacion.md (A contra B)"
+	@echo "  Final     make entrega          ¿está lista tu entrega? (tarda un par de minutos)"
+	@echo "            make pnr              las 6 etapas + GDS de un jalón"
+	@echo "            make clean            borra build/ (no toca librelane/runs/)"
 
-floorplan:
-	@echo "[POR IMPLEMENTAR] make floorplan"; exit 1
+check humo:
+	@$(PY) check
 
-pdn:
-	@echo "[POR IMPLEMENTAR] make pdn"; exit 1
+netlist gds pnr gui capturas util klayout respuestas tabla librelane librelane-resumen comparacion entrega:
+	@$(PY) $@
 
-place:
-	@echo "[POR IMPLEMENTAR] make place"; exit 1
-
-cts:
-	@echo "[POR IMPLEMENTAR] make cts"; exit 1
-
-route:
-	@echo "[POR IMPLEMENTAR] make route"; exit 1
-
-gui:
-	@echo "[POR IMPLEMENTAR] make gui"; exit 1
-
-librelane:
-	@echo "[POR IMPLEMENTAR] make librelane"; exit 1
+$(ETAPAS):
+	@$(PY) $@
 
 clean:
-	@echo "nada que limpiar todavía"
+	rm -rf build
