@@ -301,7 +301,7 @@ make entrega
 ```
 
 `make capturas` deja una imagen de cada etapa de tu corrida al 35 % en `entrega/capturas/` (sin
-abrir ventanas): ábrelas con `eog entrega/capturas/1_floorplan.png &`.
+abrir ventanas): ábrelas con `firefox entrega/capturas/*.png &` (una pestaña por imagen; el aviso `Sandbox ... EPERM` se ignora).
 
 `make entrega` vuelve a correr la parte A completa con tu netlist (en `build/revision/`) y revisa:
 las 6 etapas, DRC del routing y de Magic en 0, timing con parásitos reales sin violaciones, tus

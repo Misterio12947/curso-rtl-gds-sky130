@@ -382,7 +382,7 @@ def cmd_capturas():
     if faltan:
         print(f"{R}== Faltan capturas: lee {run}/capturas.log =={N}")
         return 1
-    print(f"{V}== Listo: ábrelas con  eog {CAPTURAS}/1_floorplan.png &  (flechas para pasar) =={N}")
+    print(f"{V}== Listo: ábrelas con  firefox {CAPTURAS}/*.png & =={N}")
     return 0
 
 
