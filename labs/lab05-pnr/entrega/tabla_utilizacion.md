@@ -18,8 +18,8 @@ con **tu** netlist y compara.
 
 | Utilización (%) | Core (µm²) | Filas | Utilización real (%) | Routing global (%) | Cable (µm) | DRC final |
 | --- | --- | --- | --- | --- | --- | --- |
-| 35 | 1268.72 | 13 | 46.1 | 10.07 | 1 | 0 |
-| 60 | 750.72 | 10 | 73.3 | 12.53 | 9 | 0 |
+| 35 | 1268.72 | 13 | 46.1 | 8.97 | 853.0 | 0 |
+| 60 | 750.72 | 10 | 73.3 | 10.61 | 800.0 | 0 |
 | 85 | se rompe en place | | | | | |
 
 ## Qué se rompió primero
@@ -27,7 +27,7 @@ con **tu** netlist y compara.
 <!-- 2 o 3 renglones en tus palabras: ¿qué cambió al apretar el core? ¿qué se rompió (o se
      acercó a romperse) primero? Míralo también en la GUI: make gui ETAPA=3_place UTIL=85 -->
 
-Al 60 % el core pasó de 13 a 10 filas, la utilización real subió a 73 % y el routing detallado
-batalló más: empezó con 9 violaciones en lugar de 1 y necesitó más pasadas para llegar a 0.
-Al 85 % lo primero que se rompió fue el placement: las tapcells y los endcaps no cuentan en el
-85 % que se pide al floorplan, y con ellas la utilización real pasó de 100 % (116 %).
+Al 60 % el core bajó de 13 a 10 filas, la utilización real subió a 73 % y el routing global
+ocupó más pistas (de 9 % a 10.6 %), aunque el cable total bajó porque las celdas quedaron más
+juntas. Al 85 % lo primero que se rompió fue el placement: las tapcells y los endcaps no cuentan
+en el 85 % que se pide al floorplan, y con ellas la utilización real pasó de 100 % (116 %).
