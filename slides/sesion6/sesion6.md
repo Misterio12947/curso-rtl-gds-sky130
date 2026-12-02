@@ -223,25 +223,25 @@ Endpoint: _44_ (rising edge-triggered flip-flop clocked by clk)
 Path Type: max
    Cap   Slew  Delay    Time   Description
                0.000   0.000   clock clk (rise edge)
-               0.246   0.246   clock network delay (2 clkbuf)
- 0.021  0.119  0.438   0.684 v _37_/Q (dfrtp_1)   cuenta[4] (net)
- 0.003  0.080  0.513   1.197 v _18_/X (or4b_1)
- 0.011  0.362  0.305   1.502 ^ _19_/Y (nor3_1)
- 0.003  0.100  0.130   1.631 v _26_/Y (a211oi_1) -> _44_/D
-                       1.631   data arrival time
+               0.244   0.244   clock network delay (2 clkbuf)
+ 0.020  0.116  0.435   0.678 v _37_/Q (dfrtp_1)   cuenta[4] (net)
+ 0.003  0.086  0.521   1.199 v _18_/X (or4b_1)
+ 0.011  0.362  0.307   1.507 ^ _19_/Y (nor3_1)
+ 0.003  0.100  0.130   1.637 v _26_/Y (a211oi_1) -> _44_/D
+                       1.637   data arrival time
               20.000  20.000   clock clk (rise edge)
-               0.246  20.246   clock network delay (2 clkbuf)
-              -0.137  20.109   library setup time
-                      20.109   data required time
-                      -1.631   data arrival time
-                      18.478   slack (MET)
+               0.244  20.244   clock network delay (2 clkbuf)
+              -0.137  20.107   library setup time
+                      20.107   data required time
+                      -1.637   data arrival time
+                      18.470   slack (MET)
 ```
 
 - **Startpoint / Endpoint**: dónde empieza y dónde termina · **arrival** arriba, **required** abajo · **slack** al final
 
 <!-- notas:
 Lectura en vivo, de arriba abajo: Startpoint y Endpoint, los dos flip-flops; el flanco que lanza (0) y la
-latencia del reloj propagado (0.246 ns, dos clkbuf); cada renglón es una celda con su carga (Cap), su slew y su
+latencia del reloj propagado (0.244 ns, dos clkbuf); cada renglón es una celda con su carga (Cap), su slew y su
 retardo, y la hora acumulada (Time) termina en data arrival time. Abajo: el flanco de captura (20), la latencia
 de captura (la misma: skew 0) y el library setup time del FF: data required time. Slack = required − arrival.
 El reporte real trae además un renglón por cable (net) y por pin de entrada: aquí está resumido. Es una ruta
@@ -477,10 +477,10 @@ make corners          # tt, ss y ff a 20 ns
 
 <!-- notas:
 Demo con el contador de churros de las sesiones 4 y 5 (no con el semáforo). Si no existe el layout de la
-sesión 5, make sta lo genera (~12 s). Lo que debe salir (entorno de prueba, POR VALIDAR en la imagen):
-make sta → _37_ → docena (reg → out), slack 14.307 · RUTA=reg → _37_ → _44_, 18.478 · barrido: 20 → 14.307,
-10 → 6.307, 5 → 2.307, 2 → −0.093 VIOLA, 1 → −0.893 · corners a 20 ns: tt 14.307 / 0.488, ss 12.456 / 0.989,
-ff 14.953 / 0.311. ⚠️ El barrido muestra que el hold también baja a 2 ns: si preguntan por qué, no lo expliques
+sesión 5, make sta lo genera (~12 s). Lo que debe salir (validado en la imagen 2026.09):
+make sta → _37_ → docena (reg → out), slack 14.295 · RUTA=reg → _37_ → _44_, 18.470 · barrido: 20 → 14.295,
+10 → 6.295, 5 → 2.295, 2 → −0.105 VIOLA, 1 → −0.905 VIOLA · corners a 20 ns: tt 14.295 / 0.495, ss 12.432 / 1.003,
+ff 14.946 / 0.316. ⚠️ El barrido muestra que el hold también baja a 2 ns (0.236) y a 1 ns (0.036): si preguntan por qué, no lo expliques
 (es R5). No compares con el semáforo ni digas qué tipo de ruta limita su fmax (R4).
 -->
 
