@@ -1,0 +1,20 @@
+flowchart LR
+    G["<b>Global</b><br/>cuadrícula de GCells:<br/>qué región y qué capa<br/>para cada red"]
+    C{"¿cabe?<br/><i>congestión<br/>overflow</i>"}
+    D["<b>Detallado</b><br/>metal en las pistas,<br/>vías entre capas"]
+    R{"¿DRC?<br/><i>pasadas hasta 0</i>"}
+    A["<b>Antenas</b><br/>y relleno<br/>(decap, fill)"]
+    OK(["layout limpio"])
+
+    G --> C
+    C -- sí --> D --> R
+    C -- no --> G
+    R -- violaciones --> D
+    R -- 0 --> A --> OK
+
+    classDef p fill:#9933FF,stroke:#000,color:#fff
+    classDef q fill:#FFFFFF,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class G,D,A p
+    class C,R q
+    class OK fin

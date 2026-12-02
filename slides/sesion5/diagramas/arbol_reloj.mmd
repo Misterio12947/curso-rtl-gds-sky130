@@ -1,0 +1,18 @@
+flowchart TB
+    CLK(["<b>clk</b><br/>pin de entrada"])
+    B0["clkbuf<br/>raíz"]
+    B1["clkbuf"]
+    B2["clkbuf"]
+    FA["FF · FF · FF<br/><i>llega a t₁</i>"]
+    FB["FF · FF · FF<br/><i>llega a t₂</i>"]
+
+    CLK -- "latencia (insertion delay)" --> B0
+    B0 --> B1 --> FA
+    B0 --> B2 --> FB
+
+    classDef pin fill:#FFC000,stroke:#000,color:#000
+    classDef buf fill:#00B050,stroke:#000,color:#fff
+    classDef ff fill:#DDEBF7,stroke:#000,color:#000
+    class CLK pin
+    class B0,B1,B2 buf
+    class FA,FB ff

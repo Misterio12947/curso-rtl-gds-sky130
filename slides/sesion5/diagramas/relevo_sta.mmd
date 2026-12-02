@@ -1,0 +1,22 @@
+flowchart LR
+    DEF["<b>DEF</b><br/>layout ruteado"]
+    SPEF["<b>SPEF</b><br/>R y C de cada red"]
+    NLP["<b>netlist ruteado</b><br/>con buffers del PnR"]
+    SDC[["<b>SDC</b>"]]
+    GDS(["<b>GDS</b>"])
+    STA{{"<b>STA</b><br/>OpenSTA<br/><i>Cajeta</i>"}}
+    SO{{"<b>Signoff físico</b><br/>DRC · LVS · antenas"}}
+
+    NLP --> STA
+    SPEF --> STA
+    SDC --> STA
+    GDS --> SO
+    NLP --> SO
+    DEF -.-> SPEF
+
+    classDef sal fill:#FFC000,stroke:#000,color:#000
+    classDef herr fill:#61CBF4,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class DEF,SPEF,NLP,SDC sal
+    class STA,SO herr
+    class GDS fin

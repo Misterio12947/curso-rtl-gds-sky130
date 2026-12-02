@@ -1,0 +1,30 @@
+flowchart LR
+    NL["<b>netlist</b><br/>celdas y conexiones<br/><i>sesión 4</i>"]
+    SDC[["<b>SDC</b><br/>reloj y E/S"]]
+    LIB[("<b>.lib</b><br/>tiempos")]
+    LEF[("<b>LEF de celdas</b><br/>caja y pines")]
+    TLEF[("<b>tech LEF</b><br/>capas, pistas, vías")]
+    PNR{{"<b>Place & Route</b><br/>OpenROAD"}}
+    ODB["<b>.odb / DEF</b><br/>celdas colocadas<br/>+ cables"]
+    SPEF["<b>SPEF</b><br/>R y C reales"]
+    MAG["<b>Magic</b><br/>+ GDS de las celdas"]
+    GDS(["<b>GDS</b>"])
+
+    NL --> PNR
+    SDC --> PNR
+    LIB --> PNR
+    LEF --> PNR
+    TLEF --> PNR
+    PNR --> ODB --> MAG --> GDS
+    ODB --> SPEF
+
+    classDef ent fill:#FFC000,stroke:#000,color:#000
+    classDef pdk fill:#C2F1C8,stroke:#000,color:#000
+    classDef herr fill:#61CBF4,stroke:#000,color:#000
+    classDef sal fill:#FFFFFF,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class NL,SDC ent
+    class LIB,LEF,TLEF pdk
+    class PNR,MAG herr
+    class ODB,SPEF sal
+    class GDS fin

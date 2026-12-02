@@ -1,0 +1,14 @@
+flowchart LR
+    G["<b>Global</b><br/>reparte las celdas:<br/>cables cortos sin<br/>amontonarlas"]
+    O["<b>Optimización</b><br/>resizing y buffering<br/>con cables estimados"]
+    L["<b>Legalización</b><br/>cada celda en un sitio<br/>de una fila, sin encimarse"]
+    D(["<b>Detallado</b><br/>ajustes finos<br/>entre vecinas"])
+
+    G --> O --> L --> D
+
+    classDef a fill:#FCE4D6,stroke:#000,color:#000
+    classDef b fill:#61CBF4,stroke:#000,color:#000
+    classDef fin fill:#00B050,stroke:#000,color:#fff
+    class G,L a
+    class O b
+    class D fin

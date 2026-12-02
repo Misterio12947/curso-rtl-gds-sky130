@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph R1[" "]
+        direction LR
+        F["<b>1 · Floorplan</b><br/>el terreno"]
+        P["<b>2 · PDN</b><br/>1.ª leche: power"]
+        C["<b>3 · Placement</b><br/>las casas"]
+        F --> P --> C
+    end
+    subgraph R2[" "]
+        direction LR
+        T["<b>4 · CTS</b><br/>2.ª leche: reloj"]
+        R["<b>5 · Routing</b><br/>3.ª leche: señales"]
+        S(["<b>6 · Salidas</b><br/>DEF · SPEF · GDS"])
+        T --> R --> S
+    end
+    C --> T
+
+    classDef t fill:#DDEBF7,stroke:#000,color:#000
+    classDef pw fill:#FF0000,stroke:#000,color:#fff
+    classDef ca fill:#FCE4D6,stroke:#000,color:#000
+    classDef ck fill:#00B050,stroke:#000,color:#fff
+    classDef sg fill:#9933FF,stroke:#000,color:#fff
+    classDef fin fill:#FFC000,stroke:#000,color:#000
+    class F t
+    class P pw
+    class C ca
+    class T ck
+    class R sg
+    class S fin
+    style R1 fill:none,stroke:none
+    style R2 fill:none,stroke:none
