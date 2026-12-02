@@ -4,11 +4,11 @@
   "area_logica_um2": 593.069,
   "die_um2": 2822.83,
   "drc_ruteo": 0,
-  "wns_ns": 14.031,
-  "celdas": 168,
+  "wns_ns": 14.008,
+  "celdas": 170,
   "core_um2": 1301.25,
   "drc_magic": 0,
-  "drc_klayout": null,
+  "drc_klayout": 0,
   "lvs": 0,
-  "hold_ns": 0.305
+  "hold_ns": 0.304
 }

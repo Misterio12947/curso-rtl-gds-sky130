@@ -15,7 +15,7 @@ tu corrida y tu run.
 | Flujo | Celdas lógicas | Área lógica (µm²) | Die (µm²) | DRC | WNS setup (ns) |
 | --- | --- | --- | --- | --- | --- |
 | A · OpenROAD a mano | 48 | 497.98 | 2763.08 | 0 | 15.101 |
-| B · LibreLane | 54 | 593.07 | 2822.83 | 0 | 14.031 |
+| B · LibreLane | 54 | 593.07 | 2822.83 | 0 | 14.008 |
 
 ## Qué cambia
 
