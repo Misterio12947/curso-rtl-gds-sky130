@@ -61,7 +61,7 @@ HUELLAS = {
     "pnr/4_cts.tcl": "fbb7d30956eac25ffb0556ecb5e9b72b7ec17781404ad754c6addb975edaeda8",
     "pnr/5_route.tcl": "232ec67c52dd47e60ced790e82a9184b8dde98ab6afa140d786c97d1116a1fc0",
     "pnr/6_salidas.tcl": "b550464af6fc6697d648f110fd49de7a62fb539b67a07be308b6b3fdd333481c",
-    "pnr/capturas.tcl": "b66611d0f09594ea78e8e43a888006b29f2fa7bb85ab1c5d856e5c31b23145cf",
+    "pnr/capturas.tcl": "109ff9dffb7de81093e7906a92504e7ee6532e91d903f86660c3a81b033ce993",
     "pnr/comun.tcl": "28f1c2e592a3ce01128c79272477ef7aee3206f5de3b612efd8d42ad30d91a1f",
     "pnr/def2gds.tcl": "b2260c219403862f88e356e7b5eee373c7ecb9699fe6a391912c9fc49c1a093a",
     "pnr/drc_magic.tcl": "69588ada54e7388bae58fd8db88dba4b698b63e87bc80085b1867b41fb7c0923",

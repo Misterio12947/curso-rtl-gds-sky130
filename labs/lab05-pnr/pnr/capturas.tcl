@@ -31,6 +31,8 @@ switch $foto {
     set ver {{Nets/Signal false} {Nets/Power false} {Nets/Ground false} {Nets/Clock false} {Instances/Physical/Fill\ cell false} {Instances/Physical/Endcap false} {Instances/Physical/Welltap false} {"Heat Maps/Routing Congestion" true}}
   }
 }
+# La rejilla de sitios solo se ve en el floorplan
+if {$foto ne "1_floorplan"} { lappend ver {Rows/unithd false} }
 set opciones {}
 foreach v $ver { lappend opciones -display_option $v }
 
